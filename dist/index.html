@@ -26,9 +26,9 @@
       crossorigin
     />
     <link rel="preload" href="models/study.dat" as="fetch" crossorigin />
-    <link rel="stylesheet" href="style.css?v=work-2" />
-    <script src="page.js?v=work-2" defer></script>
-    <script src="model.js?v=work-2" defer></script>
+    <link rel="stylesheet" href="style.css?v=coffee-1" />
+    <script src="page.js?v=coffee-1" defer></script>
+    <script src="model.js?v=coffee-1" defer></script>
   </head>
   <body id="top">
     <a href="#main" class="skip">Skip to content</a>
@@ -100,6 +100,20 @@
         <path
           d="M3 8h14v6q0 6-6 6H9q-6 0-6-6Zm14 1h2a3 3 0 0 1 0 6h-2M6 2v2m4-3v3m4-2v2m-13 18h18"
         />
+      </symbol>
+      <symbol id="iced" viewBox="0 0 36 46">
+        <path d="M20 23 25 3" stroke="#52c997" stroke-width="3.5" stroke-linecap="round" />
+        <path d="M4 13h28l-3 28q-11 4-22 0Z" fill="#c5e7eb" fill-opacity=".27" />
+        <path d="M5.5 17h25L28 40q-10 3-20 0Z" fill="var(--base)" />
+        <path d="M5.5 17h25l-1 10C19 23 16 34 6.6 28Z" fill="var(--espresso)" />
+        <path d="M5 16q13-4 26 0l-.5 5q-12 3-25 0Z" fill="var(--top)" />
+        <g fill="#fff" fill-opacity=".48" stroke="white" stroke-opacity=".55">
+          <rect x="8" y="15" width="7" height="7" rx="1.6" transform="rotate(-16 11 18)" />
+          <rect x="19" y="18" width="7" height="7" rx="1.6" transform="rotate(23 22 21)" />
+        </g>
+        <path d="m8 16 2 21" stroke="#fff" stroke-opacity=".48" stroke-width="2" />
+        <path d="M3 13h30l-1-3H4Z" fill="#d7eeef" />
+        <path d="M3 13h30" stroke="#98afa9" stroke-width="2" stroke-linecap="round" />
       </symbol>
       <symbol id="pixelcup" viewBox="0 0 26 24">
         <path
@@ -564,17 +578,22 @@
           </div>
         </div>
       </section>
-      <section id="coffee" class="wrap pair coffee">
+      <section id="coffee" class="wrap pair coffee" aria-labelledby="coffee-title">
         <figure class="art mocha" data-model="mocha" aria-busy="true">
           <div class="view">
             <div class="spinner"></div>
             <canvas
               tabindex="0"
-              aria-label="Iced mocha with a green Octocat emblem. Click or press Enter to take a sip. Drag or use left and right arrow keys to rotate. Home resets the view."
+              aria-label="GITBUCKS COFFEE. Take a sip"
+              aria-describedby="cup-help"
               role="button"
             ></canvas>
             <span class="tip" hidden></span>
           </div>
+          <span id="cup-help" hidden>
+            Click or press Enter to sip or refill. Drag or use the left and right arrow keys to
+            rotate. Home resets the view.
+          </span>
           <figcaption>
             <button class="home" title="Reset view" aria-label="Reset cup view">
               <svg class="ico" aria-hidden="true">
@@ -588,11 +607,57 @@
         </figure>
         <div class="copy">
           <!-- prettier-ignore -->
-          <h2>Coffee break<span>.</span></h2>
-          <p>
-            I like to grind my coffee by hand and experiment with the ratio. For this one, I went
-            with an iced mocha and a little GitHub twist.
-          </p>
+          <h2 id="coffee-title">Coffee break<span>.</span></h2>
+          <p>I’ll grind the beans. How do you take yours?</p>
+          <div class="maker">
+            <div class="recipes" role="radiogroup" aria-label="Iced coffee">
+              <label>
+                <input type="radio" name="recipe" value="americano" />
+                <svg aria-hidden="true"><use href="#iced" /></svg>
+                Iced Americano
+              </label>
+              <label>
+                <input type="radio" name="recipe" value="latte" />
+                <svg aria-hidden="true"><use href="#iced" /></svg>
+                Iced Latte
+              </label>
+              <label>
+                <input type="radio" name="recipe" value="mocha" checked />
+                <svg aria-hidden="true"><use href="#iced" /></svg>
+                Iced Mocha
+              </label>
+              <label>
+                <input type="radio" name="recipe" value="cappuccino" />
+                <svg aria-hidden="true"><use href="#iced" /></svg>
+                Iced Cappuccino
+              </label>
+            </div>
+            <div class="row">
+              <span id="shots-label">Espresso shots</span>
+              <div class="shots" role="radiogroup" aria-labelledby="shots-label">
+                <label>
+                  <input type="radio" name="shots" value="1" />
+                  1
+                </label>
+                <label>
+                  <input type="radio" name="shots" value="2" checked />
+                  2
+                </label>
+                <label>
+                  <input type="radio" name="shots" value="3" />
+                  3
+                </label>
+                <label>
+                  <input type="radio" name="shots" value="4" />
+                  4
+                </label>
+              </div>
+            </div>
+            <label class="row">
+              Whipped cream
+              <input id="whip" type="checkbox" role="switch" checked />
+            </label>
+          </div>
           <div class="drink">
             <div class="pour">
               <span id="level" role="status">Full cup</span>
@@ -606,7 +671,6 @@
               <svg class="ico" aria-hidden="true"><use href="#repeat" /></svg>
             </button>
           </div>
-          <button class="inline" data-popup="brew">Try my coffee calculator</button>
         </div>
       </section>
       <section id="cave" class="stripe" aria-labelledby="cave-title">

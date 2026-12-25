@@ -17,7 +17,8 @@ The website needs no build step, third-party web requests, API keys or database.
 - The cartridges in Selected work rotate once every 72 seconds in alternating directions. Hold one to pause it, drag to turn it, and release to resume. Click or tap a cartridge to bring it forward. On narrow screens, this also reveals its description. Select it again or press Escape to put it back. Each title links to the GitHub repository for the cartridge above it.
 - Open the Japanese book to play Japan Town or the mathematics book to launch Surface Explorer. Both activities appear below the practice questions.
 - Select any of the 15 technology names or logos to see how Zev uses it. Choosing a name rotates the display to the matching side. Use the arrow keys to move through the list.
-- Five taps empty the drink. Tap again to refill, or use the circular refill control at any time. Drag to rotate without sipping.
+- In Coffee break, choose an iced Americano, latte, mocha, or cappuccino. Each extra shot darkens the drink, up to four shots. Switch whipped cream on for a domed lid or off for a flat lid. Changing an ingredient refills the cup.
+- Drag to rotate the cup or tilt it to see the ice. Five taps empty the drink. Tap again to refill, or use the circular refill control to top up the same recipe.
 - Arrow keys rotate a focused model. Home restores its angle. Enter activates the focused scene.
 - In Caving, drag to look around the diorama, use + and − to zoom, or open the larger view. Escape closes it. The water stays still when reduced motion is enabled.
 
@@ -28,7 +29,7 @@ The website needs no build step, third-party web requests, API keys or database.
 - The stylesheet and scripts in `dist/index.html` have versioned URLs. When updating those files on a cached host, change the matching `?v=` values so returning visitors get the new files with the HTML.
 - `dist/page.js` contains the skill descriptions, book exercises, language quiz, math explorer, and coffee controls.
 - `dist/model.js` handles lighting, the cup emblem and glass, liquid movement, picking, and WebGL drawing. `dist/software.js` is the browser fallback.
-- `dist/models/` contains ready-to-use compressed mesh data, scene metadata, and the Octocat mark.
+- `dist/models/` contains ready-to-use compressed mesh data, scene metadata, and the GITBUCKS COFFEE decal.
 - `dist/cave.js` loads the original `dist/models/cave.glb` on approach and adds lighting, water movement and camera controls. It uses a local Three.js r160 bundle with GLTFLoader in `dist/vendor/`. The cave is independent of the Blender export scripts below. Browsers without WebGL 2 show `dist/art/cave-model.webp`, a still rendered from the model.
 
 ## Formatting and linting
@@ -47,7 +48,17 @@ The cartridge controls in `dist/model.js` work while WebGL loads, in file previe
 
 Edit the rats in `source/rats.mjs` and run `node source/rats.mjs` after `npm ci` to regenerate `dist/models/rats.glb`. Their lighting and motion live in `dist/rats.js`. The static fallback in `dist/art/rats.webp` is a separate render of the pair.
 
-Open `source/study/study.blend`, `source/tech/tech.blend`, or `source/mocha/mocha.blend` in Blender. These are the editable meshes. The browser adds the final material effects, including the Octocat decal, liquid, glass highlights and surface grain. A Blender viewport preview will look different. Preserve object prefixes and material names because the exporter uses them to assign click targets and shaders.
+### Iced coffee
+
+The cup, whipped cream, and drizzle come from `source/mocha/mocha.blend`. The extra ice cubes, cold foam, and chocolate ribbon are built separately. Edit `source/ingredients.mjs` and run `node source/ingredients.mjs` after `npm ci` to regenerate `dist/models/ingredients.dat`. The browser combines these parts with `mocha.dat` when the cup loads. The recipe colors and shot strengths live in `dist/model.js`.
+
+The 512 × 512 cup decal is `dist/models/gitbucks.png`. The built-in image generator used the supplied green coffee badge as a reference with this prompt.
+
+> Adapt the attached badge into a flat circular cup decal. Set “GITBUCKS” across the top and “COFFEE” across the bottom in bold white curved capitals. Keep the emerald double rim, white stars and black center. Give the center a white crowned Octocat with two curled tails, in the style of the reference. Use crisp, solid shapes. Center the full badge tightly in a square, with transparency only outside the circle. No extra lettering, cup, shadows or mockup.
+
+### Blender scenes
+
+Open `source/study/study.blend`, `source/tech/tech.blend`, or `source/mocha/mocha.blend` in Blender. These are the editable meshes. The browser adds the final material effects, including the cup decal, liquid, glass highlights and surface grain. A Blender viewport preview will look different. Preserve object prefixes and material names because the exporter uses them to assign click targets and shaders.
 
 The optional re-export tools target Linux with Blender 4.3, Python 3 with NumPy, g++ with OpenMP, and the Embree 4 runtime (libembree4.so.4). The website itself runs independently of these tools. From the directory containing this README, build the lighting tool once, then run the command for each model you changed.
 

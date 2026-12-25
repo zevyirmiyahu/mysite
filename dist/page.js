@@ -53,8 +53,7 @@ function openPanel(id) {
       '<a href="https://www.instagram.com/electricspacebox/">' +
       icon("instagram") +
       "Instagram<small>@electricspacebox</small></a></div>";
-  } else if (id === "brew") openCoffee();
-  else if (id === "game") openGame();
+  } else if (id === "game") openGame();
   else if (id === "surface") openGraph();
   else openBook(id);
   if (!dialog.open) dialog.showModal();
@@ -82,24 +81,6 @@ function range(id, name, min, max, step, value) {
     '"></label>'
   );
 }
-function openCoffee() {
-  panel.innerHTML =
-    heading("Off the clock", "Coffee calculator") +
-    '<p>Choose your dose of ground coffee and how many grams of water you want for each gram of coffee.</p><div class="controls">' +
-    range("grounds", "Coffee", 10, 60, 1, 20) +
-    range("ratio", "Coffee to water", 12, 20, 0.5, 16) +
-    '</div><output for="grounds ratio" class="big-result"></output><p class="brew-explain">Weigh the water before brewing. The grounds will hold on to some of it.</p>';
-  const update = () => {
-    const coffee = Number($("#grounds").value),
-      ratio = Number($("#ratio").value);
-    $('output[for="grounds"]').value = coffee + " g";
-    $('output[for="ratio"]').value = "1 ∶ " + ratio;
-    $(".big-result").value = coffee * ratio + " g of water";
-  };
-  $$(".controls input").forEach((el) => el.addEventListener("input", update));
-  update();
-}
-
 // Orthographic projection of the graph z = x² − y², for x,y in [−1,1].
 function drawGraph(svg, degrees, tilt) {
   const a = (degrees * Math.PI) / 180,
@@ -450,10 +431,21 @@ $$(".home").forEach(
   (b) => (b.onclick = () => b.closest("figure").dispatchEvent(new Event("orient"))),
 );
 let sips = 0;
-function drink(reset = false) {
-  sips = reset || sips === 5 ? 0 : sips + 1;
+function updateCup() {
+  const recipe = $('input[name="recipe"]:checked');
+  const shots = Number($('input[name="shots"]:checked').value);
+  const whip = $("#whip").checked;
   const fill = (5 - sips) / 5;
-  cup.dispatchEvent(new CustomEvent("drink", { detail: fill }));
+  const action = fill ? "Take a sip" : "Refill cup";
+  cup.dispatchEvent(
+    new CustomEvent("drink", { detail: { recipe: recipe.value, shots, whip, fill } }),
+  );
+  cup
+    .querySelector("canvas")
+    .setAttribute(
+      "aria-label",
+      `GITBUCKS COFFEE. ${recipe.labels[0].textContent.trim()}, ${shots} ${shots === 1 ? "shot" : "shots"}, ${whip ? "with" : "without"} whipped cream. ${action}`,
+    );
   $("#level").textContent = [
     "Full cup",
     "4 sips left",
@@ -463,14 +455,20 @@ function drink(reset = false) {
     "Empty cup",
   ][sips];
   $(".meter i").style.transform = "scaleX(" + fill + ")";
-  $("#sip").innerHTML =
-    icon(sips === 5 ? "repeat" : "cup") + (sips === 5 ? "Refill cup" : "Take a sip");
+  $("#sip").innerHTML = icon(fill ? "cup" : "repeat") + action;
   $("#refill").disabled = sips === 0;
   $(".mocha figcaption span").textContent = sips === 5 ? "Click to refill" : "Click to sip";
 }
-cup.addEventListener("activate", () => drink());
-cup.addEventListener("model-ready", () =>
-  cup.dispatchEvent(new CustomEvent("drink", { detail: 1 - sips / 5 })),
-);
-$("#sip").onclick = () => drink();
-$("#refill").onclick = () => drink(true);
+function sip() {
+  sips = (sips + 1) % 6;
+  updateCup();
+}
+function refill() {
+  sips = 0;
+  updateCup();
+}
+cup.addEventListener("activate", sip);
+cup.addEventListener("model-ready", updateCup);
+$(".maker").addEventListener("change", refill);
+$("#sip").onclick = sip;
+$("#refill").onclick = refill;

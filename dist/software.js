@@ -1,5 +1,5 @@
 /* Small software rasterizer for browsers without a WebGL context. It uses the
-   same triangles, interaction IDs, baked illumination and changing drink level. */
+   same triangles, interaction IDs, baked illumination and drink ingredients. */
 export function fallback(canvas, meta, data, logo) {
   const ctx = canvas.getContext("2d"),
     count = meta.verts,
@@ -24,6 +24,8 @@ export function fallback(canvas, meta, data, logo) {
     const tex = document.createElement("canvas");
     tex.width = tex.height = 256;
     const t = tex.getContext("2d");
+    t.fillStyle = "white";
+    t.fillRect(0, 0, 256, 256);
     t.drawImage(logo, 0, 0, 256, 256);
     print = t.getImageData(0, 0, 256, 256).data;
   }
@@ -82,26 +84,36 @@ export function fallback(canvas, meta, data, logo) {
         green += 32 * t;
       }
       if (s.kind === 2) {
-        if (m === 3 && f < 0.05) {
-          red = 189;
-          green = 218;
-          blue = 219;
-        }
+        const base = s.coffeeBase,
+          top = s.coffeeTop;
         if (m === 7) {
-          uv[j * 2] = 0.5 + (Math.atan2(a, -b) * Math.hypot(a, b)) / 0.42226;
-          uv[j * 2 + 1] = 0.5 + (0.67209 - c) / 0.42226;
-        } else if (m === 4 || m === 5) {
+          const arc = Math.atan2(a, -b) * Math.hypot(a, b);
+          uv[j * 2] = 0.5 + arc / (1.313 * 0.43);
+          uv[j * 2 + 1] = 0.5 + (1.563 * 0.43 - c) / (1.313 * 0.43);
+        } else if (m === 4 || m === 5 || m === 14 || m === 15) {
           const ht = (c - 0.089) / 1.068;
-          a *= 1 - ht * 0.266 * (1 - f);
-          b *= 1 - ht * 0.266 * (1 - f);
+          const taper = 1 - ((c - 0.089) * (1 - f) * 0.102) / (0.288 + c * 0.102);
+          a *= taper;
+          b *= taper;
           c = 0.089 + ht * f * 1.068;
-          red = 111 + 114 * ht;
-          green = 52 + 116 * ht;
-          blue = 29 + 81 * ht;
+          if (m === 4 || m === 5) {
+            red = 255 * (base[0] + ht * (top[0] - base[0]));
+            green = 255 * (base[1] + ht * (top[1] - base[1]));
+            blue = 255 * (base[2] + ht * (top[2] - base[2]));
+          }
         } else if (m === 3 || m === 10 || m === 13) {
           a *= 0.737 + 0.263 * f;
           b *= 0.737 + 0.263 * f;
           c = Math.max(0.089, c - (1 - f) * 1.068);
+          if (m === 3) {
+            red = 171 + 78 * top[0] * f;
+            green = 202 + 48 * top[1] * f;
+            blue = 208 + 42 * top[2] * f;
+          }
+        } else if (m === 12 && !s.whip && c > 2.96 * 0.43) {
+          c -= 0.82 * (c - 2.96 * 0.43);
+        } else if (m === 8 && !s.whip) {
+          c -= 0.1 * (c - 0.089);
         }
       }
       x[j] = ox + k * (a * ca + b * sa);
@@ -118,7 +130,12 @@ export function fallback(canvas, meta, data, logo) {
         b = index[off + 1],
         c = index[off + 2],
         m = buf[16 * a + 15] >> 4;
-      if (!f && (m === 4 || m === 5 || m === 10 || m === 13)) continue;
+      if (s.kind === 2) {
+        if (f < 0.024 && (m === 4 || m === 5 || m === 10 || m >= 13)) continue;
+        if (!s.whip && (m === 10 || m === 13)) continue;
+        if (!s.mocha && (m === 10 || m === 15)) continue;
+        if (!s.foam && m === 14) continue;
+      }
       const x1 = x[a],
         y1 = y[a],
         dx = x[b] - x1,
@@ -164,16 +181,11 @@ export function fallback(canvas, meta, data, logo) {
           if (m === 7 && print) {
             const xx = Math.floor(256 * (uv[2 * a] * r + uv[2 * b] * j + uv[2 * c] * l)),
               yy = Math.floor(256 * (uv[2 * a + 1] * r + uv[2 * b + 1] * j + uv[2 * c + 1] * l));
-            if (
-              xx >= 0 &&
-              xx < 256 &&
-              yy >= 0 &&
-              yy < 256 &&
-              print[(yy * 256 + xx) * 4 + 3] > 128
-            ) {
-              dst[at] = 0;
-              dst[at + 1] = 112;
-              dst[at + 2] = 75;
+            if (xx >= 0 && xx < 256 && yy >= 0 && yy < 256) {
+              const pixel = (yy * 256 + xx) * 4;
+              dst[at] = print[pixel];
+              dst[at + 1] = print[pixel + 1];
+              dst[at + 2] = print[pixel + 2];
               dst[at + 3] = 255;
               continue;
             }

@@ -8,7 +8,8 @@ attribute vec4 attributes;
 uniform vec3 axisX,axisY,axisZ;
 uniform vec2 span,shift;
 uniform float ground,fill,selected,lift,kind;
-varying vec3 p,n,c,unbent;
+uniform float whip,mocha,foam;
+varying vec3 p,n,c;
 varying vec4 data;
 varying float material,part;
 void main(){
@@ -18,21 +19,30 @@ void main(){
  material=floor(code/16.);
  data=attributes/255.;
  c=albedo/255.;n=norm/127.;
- unbent=a;
  if(ground>.5){a=point;n=vec3(0.,0.,1.);material=0.;part=0.;}
  else if(kind>1.5){
+   // The foam and chocolate follow the tapered glass. Ice and cream float.
    float base=.207*.43;
-   if(material==4.||material==5.){
+   if((material==14.&&foam==0.)||(material==15.&&mocha==0.)||
+      (material==10.&&mocha==0.)||((material==10.||material==13.)&&whip<.01)){
+     gl_Position=vec4(0.,0.,2.,1.);return;
+   }
+   if(material==4.||material==5.||material==14.||material==15.){
+     float original=a.z;
      float r=.69+.102*(a.z/.43-.19);
      a.z=base+(a.z-base)*fill;
-     a.xy*=1.-(unbent.z-a.z)*.102/(.43*r);
+     a.xy*=1.-(original-a.z)*.102/(.43*r);
    }
    if(material==3.||material==10.||material==13.){
+     if(material!=3.)a.z=mix(2.66*.43,a.z,whip);
      a.z-=.43*(2.69-.207)*(1.-fill);
      a.xy*=.737+.263*fill;
      if(material!=3.)a.z=base+(a.z-base)*smoothstep(0.,.25,fill);
      else a.z=max(.205*.43,a.z);
    }
+   // Switch from a dome to a shallow lid and shorten the exposed straw.
+   if(material==12.&&a.z>2.96*.43)a.z-=.82*(1.-whip)*(a.z-2.96*.43);
+   if(material==8.)a.z-=.10*(1.-whip)*(a.z-base);
  }else if(kind>.5&&selected==part&&part>0.){
    a.z+=lift;
  }
@@ -42,12 +52,13 @@ void main(){
 }`;
   const FRAG = `
 precision highp float;
-varying vec3 p,n,c,unbent;
+varying vec3 p,n,c;
 varying vec4 data;
 varying float material,part;
 uniform vec3 axisX,axisY,axisZ;
 uniform vec2 resolution;
 uniform float pick,ground,kind,fill,hovering,lamp;
+uniform vec3 coffeeBase,coffeeTop;
 uniform sampler2D contactMap,printMap;
 float hash(vec2 v){
  vec3 a=fract(vec3(v.xyx)*vec3(.123,.113,.137));
@@ -92,9 +103,9 @@ void main(){
    vec3 q=p/.43;
    float theta=atan(q.x,-q.y);
    if(m==7.){
-     vec2 uv=vec2(theta*length(q.xy),1.563-q.z)/.982+.5;
+     vec2 uv=vec2(theta*length(q.xy),1.563-q.z)/1.313+.5;
      vec4 label=texture2D(printMap,clamp(uv,0.,1.));
-     col=mix(vec3(1.,.998,.968),vec3(.002,.442,.292),label.a);
+     col=mix(vec3(1.,.998,.968),label.rgb,label.a);
      ao=1.;key=1.;
    }
    if(m==4.||m==5.){
@@ -102,23 +113,31 @@ void main(){
      float h=(q.z-.207)/(2.483*max(fill,.001));
      vec2 uv=vec2(theta*1.8,q.z*4.);
      float swirls=noise(uv*.95+noise(uv*.71)*2.1);
-     float cream=clamp((.38*swirls+.52*h+.115*noise(uv*.4))*.97,0.,1.);
-     col=mix(vec3(.30,.098,.042),vec3(.98,.723,.461),cream);
-     col+=.026*noise(uv*2.7);
-     col=mix(col,vec3(.984,.746,.476),smoothstep(.956,.99,h+.014*(noise(uv*4.)-.5)));
-     if(m==5.)col=vec3(.82,.51,.273)+.11*swirls;
+     float blend=smoothstep(.0,1.,h+.66*(swirls-.5));
+     col=mix(coffeeBase,coffeeTop,blend)+.033*(noise(uv*2.7)-.5);
+     float lip=smoothstep(.956,.99,h+.014*(noise(uv*4.)-.5));
+     col=mix(col,coffeeTop*1.16+.05,lip);
+     if(m==5.)col=coffeeTop+.1*swirls;
      ao=1.;key=1.;
    }
    if(m==3.){
-     float v=dot(N,axisZ);
-     col=mix(vec3(.64,.34,.16),vec3(1.,.891,.697),v*.77+fres*.78);
-     if(fill<.03)col=mix(vec3(.64,.765,.742),vec3(.981,.995,.96),abs(N.z)+.1);
-     key=1.;ao=1.;
+     // Clear facets pick up the drink underneath and cool light at the edges.
+     vec3 tint=mix(vec3(.34,.52,.56),coffeeTop,smoothstep(0.,.16,fill));
+     float frost=noise(q.xy*11.+q.z*4.);
+     float edge=smoothstep(.07,.8,fres);
+     vec3 ice=mix(tint,vec3(.72,.927,.98),.32+.12*frost+.32*edge);
+     ice+=vec3(.22,.21,.19)*(lambert+spec+edge)+.105*rim;
+     gl_FragColor=vec4(ice,1.);return;
    }
-   if(m==10.||m==13.){
+   if(m==10.||m==13.||m==14.||m==15.){
      if(fill<.024)discard;
      ao=.99;key=1.;
      if(m==13.)col*=.95+.05*clamp(.55+N.z,.05,1.);
+     if(m==14.){
+       float bubbles=noise(q.xy*35.+q.z*20.);
+       col*=.91+.09*bubbles;
+       if(N.z>.8&&bubbles<.23)col*=vec3(.62,.34,.17);
+     }
    }
    // Edge reflections on the clear cup, raised lid, and condensation beads.
    if(m==6.||m==12.||m==9.){
@@ -142,7 +161,7 @@ void main(){
  rgb+=vec3(.99,.966,.91)*(spec*(.35-.18*rough)*key+rim*.108+fres*.068)*(.24+.76*ao);
  rgb+=.005*(hash(gl_FragCoord.xy)-.5);
  if(kind>1.5&&m==13.)rgb=mix(vec3(1.,.856,.699),rgb,.57);
- if(kind>1.5&&m==7.)rgb=mix(col,rgb,.5);
+ if(kind>1.5&&m==7.)rgb=mix(col,rgb,.24);
  if(m==2.)rgb=col*1.1;
  if(kind<.5){
    if(g==2.&&m==2.)rgb=mix(vec3(.75,.64,.46),vec3(1.,.92,.58),lamp);
@@ -213,6 +232,67 @@ void main(){
     const r = await asset(name + ".dat");
     return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
   };
+  // Expand the label's arc and height by 30% along the taper of the glass.
+  // Do this once so both renderers and the pointer tests use the same shape.
+  function wrapBadge(cup, count) {
+    const points = new Int16Array(cup, 262144, count * 8);
+    const bytes = new Uint8Array(cup, 262144, count * 16);
+    for (let i = 0; i < count; i++) {
+      if (bytes[i * 16 + 15] >> 4 !== 7) continue;
+      const j = 8 * i;
+      const x = points[j],
+        y = points[j + 1];
+      const r = Math.hypot(x, y);
+      const dz = 0.3 * (points[j + 2] - 1.563 * 0.43 * 15000);
+      const radius = r + 0.102 * dz;
+      const angle = (1.3 * r * Math.atan2(x, -y)) / radius;
+      points[j] = Math.round(radius * Math.sin(angle));
+      points[j + 1] = Math.round(-radius * Math.cos(angle));
+      points[j + 2] += Math.round(dz);
+    }
+  }
+  // Insert the new solids before the transparent pass, keeping the original
+  // Blender export and its contact shadow intact. Both renderers use this mesh.
+  function addIngredients(meta, cup, extras) {
+    const count = new DataView(extras).getUint32(0, true);
+    const faces = new Uint16Array(extras, 4 + count * 16);
+    if (meta.bytes !== 2 || meta.verts + count > 65535) throw Error("Cup exceeds 16-bit indices");
+    const vertexEnd = 262144 + meta.verts * 16;
+    const result = new Uint8Array(cup.byteLength + extras.byteLength - 4);
+    result.set(new Uint8Array(cup, 0, vertexEnd));
+    wrapBadge(result.buffer, meta.verts);
+    result.set(new Uint8Array(extras, 4, count * 16), vertexEnd);
+    const indices = new Uint16Array(result.buffer, vertexEnd + count * 16);
+    const original = new Uint16Array(cup, vertexEnd);
+    indices.set(original.subarray(0, meta.opaque));
+    indices.set(
+      faces.map((i) => i + meta.verts),
+      meta.opaque,
+    );
+    indices.set(original.subarray(meta.opaque), meta.opaque + faces.length);
+    meta.verts += count;
+    meta.opaque += faces.length;
+    meta.count += faces.length;
+    return result.buffer;
+  }
+
+  // Base and surface colors for one shot. Milk keeps the lower layer lighter.
+  const recipes = {
+    americano: { base: [112, 43, 13], top: [181, 87, 29], milk: 0 },
+    latte: { base: [255, 241, 209], top: [199, 122, 62], milk: 0.56 },
+    mocha: { base: [135, 62, 34], top: [246, 166, 102], milk: 0.12 },
+    cappuccino: { base: [246, 171, 92], top: [158, 85, 38], milk: 0.24 },
+  };
+  function mixCoffee(state) {
+    const { base, top, milk } = recipes[state.recipe];
+    const tint = ([r, g, b], strength) => [
+      (r * (1 - strength * 0.56)) / 255,
+      (g * (1 - strength * 0.69)) / 255,
+      (b * (1 - strength * 0.73)) / 255,
+    ];
+    state.coffeeBase = tint(base, state.strength * (1 - milk));
+    state.coffeeTop = tint(top, state.strength * (1 - milk / 2));
+  }
   function setup(gl, meta, blob, logo) {
     const prog = gl.createProgram();
     for (const [type, source] of [
@@ -246,6 +326,11 @@ void main(){
       "span",
       "shift",
       "fill",
+      "whip",
+      "foam",
+      "mocha",
+      "coffeeBase",
+      "coffeeTop",
       "selected",
       "lift",
       "kind",
@@ -297,21 +382,25 @@ void main(){
         new Uint8Array(blob, 0, 262144),
       ),
     );
-    texture(1, () =>
-      logo
-        ? gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, logo)
-        : gl.texImage2D(
-            gl.TEXTURE_2D,
-            0,
-            gl.RGBA,
-            1,
-            1,
-            0,
-            gl.RGBA,
-            gl.UNSIGNED_BYTE,
-            new Uint8Array(4),
-          ),
-    );
+    texture(1, () => {
+      if (logo) {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, logo);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      } else {
+        gl.texImage2D(
+          gl.TEXTURE_2D,
+          0,
+          gl.RGBA,
+          1,
+          1,
+          0,
+          gl.RGBA,
+          gl.UNSIGNED_BYTE,
+          new Uint8Array(4),
+        );
+      }
+    });
     gl.uniform1i(u.contactMap, 0);
     gl.uniform1i(u.printMap, 1);
     gl.disable(gl.DITHER);
@@ -326,6 +415,11 @@ void main(){
       cx,
       cy,
       fill,
+      whip,
+      foam,
+      mocha,
+      coffeeBase,
+      coffeeTop,
       kind,
       hovering,
       lamp,
@@ -345,6 +439,13 @@ void main(){
       gl.uniform2f(u.resolution, width, height);
       gl.uniform2f(u.span, (2 * scale) / width, (2 * scale) / height);
       gl.uniform2f(u.shift, cx, cy * ce);
+      if (kind === 2) {
+        gl.uniform3fv(u.coffeeBase, coffeeBase);
+        gl.uniform3fv(u.coffeeTop, coffeeTop);
+        gl.uniform1f(u.whip, whip);
+        gl.uniform1f(u.foam, foam);
+        gl.uniform1f(u.mocha, mocha);
+      }
       for (const [key, val] of Object.entries({
         kind,
         fill,
@@ -428,7 +529,9 @@ void main(){
       ranges = new Float32Array((meta.count / 3) * 4);
     let memo = "";
     return (s, event) => {
-      const sig = [s.angle, s.elev, s.selected, s.lift, s.scale, s.width, s.height].join("/");
+      const sig = [s.angle, s.elev, s.selected, s.lift, s.scale, s.width, s.height, s.whip].join(
+        "/",
+      );
       if (sig !== memo) {
         memo = sig;
         const ca = Math.cos(s.angle),
@@ -440,12 +543,16 @@ void main(){
           oy = s.height / 2 - s.cy * s.scale * ce;
         for (let i = 0; i < meta.verts; i++) {
           const x = pts[i * 8],
-            y = pts[i * 8 + 1],
-            z =
-              pts[i * 8 + 2] +
-              (kind === 1 && s.selected && prop[i * 16 + 15] % 16 === s.selected
-                ? s.lift * 15000
-                : 0);
+            y = pts[i * 8 + 1];
+          const code = prop[i * 16 + 15];
+          let z = pts[i * 8 + 2];
+          if (kind === 1 && s.selected && code % 16 === s.selected) z += s.lift * 15000;
+          if (kind === 2 && s.whip < 1) {
+            // Keep the click target inside the lowered lid and shorter straw.
+            const rim = 2.96 * 0.43 * 15000;
+            if (code >> 4 === 8) z -= 0.1 * (1 - s.whip) * (z - 0.207 * 0.43 * 15000);
+            else if (z > rim) z -= 0.82 * (1 - s.whip) * (z - rim);
+          }
           const back = -x * sa + y * ca;
           screen[i * 3] = ox + (x * ca + y * sa) * k;
           screen[i * 3 + 1] = oy + (back * se + z * ce) * k;
@@ -495,9 +602,13 @@ void main(){
       canvas = frame.querySelector("canvas"),
       tip = frame.querySelector(".tip");
     const kind = ["study", "tech", "mocha"].indexOf(name);
-    const meta = await (await asset(name + ".json")).json();
-    const data = await unpack(name),
-      label = kind === 2 ? await image("octo.svg") : null;
+    const [meta, mesh, label, extras] = await Promise.all([
+      asset(name + ".json").then((r) => r.json()),
+      unpack(name),
+      kind === 2 ? image("gitbucks.png") : null,
+      kind === 2 ? unpack("ingredients") : null,
+    ]);
+    const data = extras ? addIngredients(meta, mesh, extras) : mesh;
     const gl = canvas.getContext("webgl", {
       alpha: true,
       failIfMajorPerformanceCaveat: true,
@@ -519,7 +630,7 @@ void main(){
       canvas.after(screen);
       screen.className = "soft";
       canvas.classList.add("transparent");
-      draw = await (await import("./software.js")).fallback(screen, meta, data, label);
+      draw = await (await import("./software.js?v=coffee-1")).fallback(screen, meta, data, label);
     }
     const trace = makePicker(meta, data, kind);
     const state = {
@@ -538,6 +649,11 @@ void main(){
       lift: 0,
     };
     const target = { angle: state.angle, elev: state.elev, fill: state.fill, lift: 0, lamp: 1 };
+    if (kind === 2) {
+      Object.assign(state, { recipe: "mocha", strength: 1 / 3, whip: 1, mocha: 1, foam: 0 });
+      Object.assign(target, { strength: state.strength, whip: state.whip });
+      mixCoffee(state);
+    }
     let next = 0,
       drag = null,
       hoverFrame = 0,
@@ -595,6 +711,7 @@ void main(){
           again = true;
         }
       }
+      if (kind === 2) mixCoffee(state);
       drawView();
       if (again) wake();
       else last = 0;
@@ -694,8 +811,7 @@ void main(){
       if (Math.hypot(dx, dy) > 6) drag.moved = true;
       if (!drag.moved) return;
       target.angle = drag.angle - (dx * 5.7) / canvas.clientWidth;
-      if (kind !== 2)
-        target.elev = clamp(drag.elev + (dy * 1.15) / canvas.clientHeight, 0.24, 0.76);
+      target.elev = clamp(drag.elev + (dy * 1.15) / canvas.clientHeight, 0.24, 0.76);
       wake();
     });
     function end(e) {
@@ -747,10 +863,17 @@ void main(){
         choose(e.detail);
       }
     });
-    frame.addEventListener("drink", (e) => {
-      target.fill = e.detail;
-      wake();
-    });
+    if (kind === 2)
+      frame.addEventListener("drink", ({ detail: { recipe, shots, whip, fill } }) => {
+        if (recipe !== state.recipe && !reduce.matches) state.fill = 0;
+        state.recipe = recipe;
+        state.mocha = Number(recipe === "mocha");
+        state.foam = Number(recipe === "cappuccino");
+        target.fill = fill;
+        target.strength = (shots - 1) / 3;
+        target.whip = Number(whip);
+        wake();
+      });
     frame.addEventListener("orient", reset);
     function activate() {
       if (kind === 1) {

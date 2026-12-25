@@ -433,7 +433,8 @@ body {
     transform 180ms ease-out,
     color 150ms ease;
 }
-.technologies input {
+.technologies input,
+.maker input[type="radio"] {
   position: absolute;
   inset: 0;
   margin: 0;
@@ -481,8 +482,7 @@ body {
 .pick .ico,
 .flip,
 .home:hover,
-.refill:not(:disabled),
-.big-result {
+.refill:not(:disabled) {
   color: var(--hot);
 }
 .tech,
@@ -805,16 +805,164 @@ em {
 .shelf button:focus-visible img {
   transform: translateY(-10px) rotateY(3deg);
 }
+/* Iced coffee maker */
 .mocha .view {
   aspect-ratio: 1.03;
 }
+.maker {
+  margin-top: 26px;
+  font-weight: 700;
+  container-type: inline-size;
+}
+.maker label {
+  position: relative;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.recipes,
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.recipes {
+  margin-bottom: 24px;
+}
+.recipes label,
+.shots label {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--raised);
+  transition:
+    background 180ms,
+    border-color 180ms,
+    color 180ms;
+}
+.recipes label {
+  gap: clamp(7px, 2.4cqi, 14px);
+  padding: 11px clamp(9px, 3.5cqi, 22px);
+  letter-spacing: -0.02em;
+  font-size: clamp(0.9rem, 3.6cqi, 1.075rem);
+  line-height: 1.2;
+}
+.recipes svg {
+  width: clamp(27px, 8cqi, 38px);
+  aspect-ratio: 36 / 46;
+  flex: none;
+  transition: transform 220ms ease-out;
+}
+.recipes [value="americano"] + svg {
+  --base: #54291a;
+  --espresso: #994c21;
+  --top: #cb8348;
+}
+.recipes [value="latte"] + svg {
+  --base: #ffe4b5;
+  --espresso: #dfa365;
+  --top: #a16036;
+}
+.recipes [value="mocha"] + svg {
+  --base: #7d3b26;
+  --espresso: #bd7647;
+  --top: #592414;
+}
+.recipes [value="cappuccino"] + svg {
+  --base: #c4874c;
+  --espresso: #905025;
+  --top: #fff1d5;
+}
+.recipes label:hover,
+.shots label:hover {
+  border-color: var(--muted);
+}
+.recipes label:hover svg {
+  transform: translateY(-2px) rotate(-6deg);
+}
+.recipes label:has(:checked) {
+  border-color: var(--hot);
+  background: #f1ff000d;
+  color: var(--hot);
+}
+.maker label:has([type="radio"]:focus-visible) {
+  outline: 2px solid var(--hot);
+  outline-offset: 3px;
+}
+.maker .row {
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--rule);
+  min-height: 68px;
+  padding-block: 12px;
+}
+.shots {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.shots label {
+  justify-content: center;
+  width: clamp(38px, 10cqi, 50px);
+  height: 42px;
+}
+.shots label:has(:checked) {
+  background: var(--hot);
+  border-color: var(--hot);
+  color: var(--paper);
+}
+#whip {
+  appearance: none;
+  background: var(--soft);
+  border: 1px solid var(--rule);
+  border-radius: 30px;
+  width: 52px;
+  margin: 0;
+  padding: 4px;
+  cursor: inherit;
+  transition: background 200ms;
+}
+#whip::before {
+  content: "";
+  display: block;
+  background: var(--muted);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  transition: transform 200ms;
+}
+#whip:checked {
+  background: var(--hot);
+}
+#whip:checked::before {
+  transform: translateX(22px);
+  background: var(--paper);
+}
+@container (max-width: 380px) {
+  .recipes {
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .recipes label {
+    padding: 10px 6px;
+    gap: 5px;
+    font-size: 0.875rem;
+  }
+  .maker .row {
+    font-size: 0.94rem;
+    min-height: 56px;
+    padding-block: 8px;
+  }
+  .shots {
+    gap: 4px;
+  }
+}
 .drink {
-  margin: 29px 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
   gap: 14px;
 }
 .pour {
   flex: 1;
-  max-width: 164px;
   font-size: 0.94rem;
   font-weight: 700;
   margin-right: 9px;
@@ -1173,11 +1321,6 @@ input[type="range"] {
     400 1rem Mono,
     monospace;
 }
-.big-result {
-  display: block;
-  font: 700 2rem/1.2 var(--title);
-  margin-top: 22px;
-}
 #graph {
   width: 100%;
   background-color: #151618;
@@ -1195,9 +1338,6 @@ input[type="range"] {
     monospace;
   display: block;
   margin: 15px 0;
-}
-.brew-explain {
-  margin: 15px 0 0;
 }
 dialog {
   color: var(--ink);
@@ -1526,9 +1666,11 @@ dialog .small {
   .stack,
   .library,
   .section,
-  .caving,
-  .coffee {
+  .caving {
     padding-block: 55px;
+  }
+  .coffee {
+    padding-block: clamp(30px, 4.5svh, 55px);
   }
   .cave-stage {
     width: 100%;
@@ -1570,10 +1712,16 @@ dialog .small {
     min-height: 0;
   }
   .coffee .art {
-    width: min(100%, 420px);
+    align-self: center;
+    width: min(100%, 390px);
+    margin-top: 10px;
   }
   .coffee .view {
-    aspect-ratio: 0.94;
+    aspect-ratio: auto;
+    height: clamp(245px, 36svh, 365px);
+  }
+  .maker {
+    margin-top: 16px;
   }
   .project-title .inline {
     font-size: 0;
@@ -1617,7 +1765,7 @@ dialog .small {
     width: 44px;
   }
   .drink {
-    margin: 23px 0;
+    padding-top: 18px;
   }
   .contact-grid small {
     font-size: 0.81rem;
