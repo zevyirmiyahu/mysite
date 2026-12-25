@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- eslint-disable-next-line html/use-baseline -->
+    <meta name="theme-color" content="#191a1c" />
+    <title>Zev Yirmiyahu • Engineer, educator &amp; author</title>
+    <meta
+      name="description"
+      content="Software, mathematics and language projects by Zev Yirmiyahu, a software engineer, educator and author in West Virginia."
+    />
+    <link rel="icon" type="image/svg+xml" href="mark.svg" />
+    <link
+      rel="preload"
+      href="fonts/SpaceGrotesk_700Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/IBMPlexSans_400Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="models/study.dat" as="fetch" crossorigin />
+    <link rel="stylesheet" href="style.css?v=work-2" />
+    <script src="page.js?v=work-2" defer></script>
+    <script src="model.js?v=work-2" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+
+    <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 0 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.8" />
+      </symbol>
+      <symbol id="compass" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m16.7 7.3-2.8 6.6-6.6 2.8 2.8-6.6z" />
+      </symbol>
+      <symbol id="contact" viewBox="0 0 24 24">
+        <path
+          d="M21 12c0 5-4.4 9-9.5 9-1.3 0-2.7-.3-3.9-.8L2.5 22 4 17.1A8.6 8.6 0 0 1 2.2 12a9.4 9.4 0 0 1 18.8 0Z"
+        />
+        <path d="M7.9 12h.1m3.6 0h.1m3.6 0h.1" stroke-width="2.4" />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          stroke="none"
+          fill="currentColor"
+          d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.56 0-.28-.01-1.19-.02-2.15-3.2.69-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.27-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a11.1 11.1 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.06.79 2.14 0 1.55-.02 2.8-.02 3.18 0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .8Z"
+        />
+      </symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          fill-rule="evenodd"
+          d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM6.2 4a1.85 1.85 0 1 1 0 3.7 1.85 1.85 0 1 1 0-3.7Zm-1.6 5.2h3.2v10H4.6Zm5.4 0h3.1v1.37c.55-.9 1.62-1.64 3.05-1.64 3.31 0 3.9 1.94 3.9 4.92v5.35h-3.23v-4.98c0-1.25-.02-2.56-1.63-2.56-1.66 0-1.93 1.3-1.93 2.5v5.04H10Z"
+        />
+      </symbol>
+      <symbol id="instagram" viewBox="0 0 24 24">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+        <circle cx="12" cy="12" r="4.5" />
+        <path d="M17.9 6.3h.1" stroke-width="2.7" />
+      </symbol>
+      <symbol id="open-book" viewBox="0 0 24 24">
+        <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" />
+      </symbol>
+      <symbol id="cross" viewBox="0 0 24 24">
+        <path d="M5 5l14 14M19 5 5 19" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24">
+        <path d="M4 12h16m-8-8v16" />
+      </symbol>
+      <symbol id="controller" viewBox="0 0 24 24">
+        <path d="M8 5h8q4.4 0 5 5l1 6q0 5-4.2 2l-3-3H9.2l-3 3Q2 21 2 16l1-6q.6-5 5-5Z" />
+        <path d="M5.5 10.5h4m-2-2v4m8-1.5h.2m2-2h.2" />
+      </symbol>
+      <symbol id="arrow-up-right" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M5 5h14v14" />
+      </symbol>
+      <symbol id="asterisk" viewBox="0 0 40 40">
+        <path
+          d="M20 1v38M1 20h38M6.6 6.6l26.8 26.8m0-26.8L6.6 33.4"
+          stroke="currentColor"
+          stroke-width="7"
+          stroke-linecap="butt"
+        />
+      </symbol>
+      <symbol id="brief" viewBox="0 0 24 24">
+        <rect x="2" y="7" width="20" height="14" rx="2" />
+        <path d="M8 7V4.5Q8 3 9.5 3h5Q16 3 16 4.5V7M2 12q10 4 20 0m-10 1v3" />
+      </symbol>
+      <symbol id="cup" viewBox="0 0 24 24">
+        <path
+          d="M3 8h14v6q0 6-6 6H9q-6 0-6-6Zm14 1h2a3 3 0 0 1 0 6h-2M6 2v2m4-3v3m4-2v2m-13 18h18"
+        />
+      </symbol>
+      <symbol id="pixelcup" viewBox="0 0 26 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M6 0h2v2H6zm-2 2h2v2H4zm2 2h2v2H6zm7-4h2v2h-2zm-2 2h2v2h-2zm2 2h2v2h-2zM1 8h19v2h4v2h2v4h-2v2h-5v2h-2v2H5v-2H3v-2H1zm19 4v4h3v-4zM0 23h22v1H0z"
+          fill-rule="evenodd"
+        />
+        <path d="M4 11h2v6H4z" stroke="none" fill="#fff3dd" />
+      </symbol>
+
+      <symbol id="rotate" viewBox="0 0 24 24">
+        <path d="M2 12C2 8 6 6 12 6s10 2 10 6-4 6-10 6H7m1-3-3 3 3 3" />
+        <path d="M2 12c0 1 .4 1.9 1 2.4" />
+      </symbol>
+      <symbol id="repeat" viewBox="0 0 24 24">
+        <path d="M3 5v6h6m-6 0a9 9 0 1 1 1.5 6" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="#home">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 108 98"
+            width="46"
+            height="44"
+            aria-hidden="true"
+          >
+            <path
+              fill="none"
+              stroke="#F1FF00"
+              stroke-width="4.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M5 62 10 61 16 46 20 50 23 40 28 36 33 36 40 30 43 12 43 6 48 4 48 28 68 28 68 41 82 30 89 33 95 29 102 31 104 37 102 43 91 35 90 42 81 53 78 51 72 62 65 57 52 79 52 85 40 88 39 91 33 93 30 90 26 93 20 91 18 85 11 81 4 69Z"
+            />
+          </svg>
+          <span>Zev Yirmiyahu</span>
+        </a>
+        <nav aria-label="Main" id="links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#stack">Tech stack</a>
+          <a href="#work">Work</a>
+          <a href="#books">Books</a>
+          <a href="#coffee">Coffee</a>
+          <a href="#cave">Caving</a>
+        </nav>
+        <button class="contact" aria-label="Get in touch" data-popup="connect">
+          <svg class="ico" aria-hidden="true"><use href="#contact" /></svg>
+          Get in touch
+        </button>
+        <button class="menu" aria-controls="links" aria-expanded="false" aria-label="Menu">
+          <i></i>
+          <i></i>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section id="home" class="wrap pair intro" aria-label="Home">
+        <div class="copy">
+          <div class="where">
+            <svg class="ico" aria-hidden="true"><use href="#pin" /></svg>
+            West Virginia, USA
+          </div>
+          <h1>
+            Hi, I’m
+            <span>Zev.</span>
+          </h1>
+          <p class="lead">
+            I’m a software engineer, educator, and author. I build web applications, teach math, and
+            write books for curious learners.
+          </p>
+          <div class="socials">
+            <a class="primary" href="#about">About me</a>
+            <a href="https://github.com/zevyirmiyahu" aria-label="GitHub" title="GitHub">
+              <svg class="ico" aria-hidden="true">
+                <use href="#github" />
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/zevyirmiyahu/"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <svg class="ico" aria-hidden="true"><use href="#linkedin" /></svg>
+            </a>
+          </div>
+        </div>
+        <figure class="art study" data-model="study" aria-busy="true">
+          <div class="view">
+            <div class="spinner"></div>
+            <canvas
+              tabindex="0"
+              aria-label="Interactive desk. Press Enter for projects. Select the monitor for projects, lamp for lighting, keyboard for my tech stack, plant for About, books for my shelf, or cup for coffee. Drag or use left and right arrow keys to rotate. Home resets the view."
+              role="button"
+            ></canvas>
+            <span class="tip" hidden></span>
+          </div>
+          <figcaption>
+            <button class="home" title="Reset view" aria-label="Reset desk view">
+              <svg class="ico" aria-hidden="true">
+                <use href="#rotate" />
+              </svg>
+            </button>
+            Drag to rotate
+            <i>·</i>
+            <span>Click to explore</span>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="about" class="wrap section about" aria-labelledby="about-title">
+        <div class="copy">
+          <!-- prettier-ignore -->
+          <h2 id="about-title">About me<span>.</span></h2>
+          <p>
+            I’m Zev Yirmiyahu, a mathematician by training and a software engineer by trade. I work
+            from West Virginia. My hobbies bring together three things — programming, teaching, and
+            studying languages.
+          </p>
+          <img
+            alt="A caver exploring a chamber of layered rock"
+            src="art/cave.webp"
+            loading="lazy"
+            class="cave"
+          />
+          <p>Outside of work, I explore caves in West Virginia.</p>
+          <a class="inline" href="#cave">
+            <svg class="ico" aria-hidden="true"><use href="#compass" /></svg>
+            Explore the 3D cave
+          </a>
+        </div>
+        <div id="experience">
+          <h3>Experience &amp; skills</h3>
+          <p>
+            I’ve spent more than eight years building software and two years teaching math in
+            Thailand. I’m also a U.S. Army veteran.
+          </p>
+          <div class="resume">
+            <details open>
+              <summary>Full-stack engineering</summary>
+              <p>
+                I’ve built enterprise applications at Vanguard and Veeva, and worked on federal
+                systems as a contractor. My work spans the React interface, Java services, and the
+                databases and search indexes behind them.
+              </p>
+              <dl>
+                <dt>Front end</dt>
+                <dd>React, TypeScript, JavaScript, Redux</dd>
+                <dt>Back end</dt>
+                <dd>Java, Spring Boot, REST, JPA, Python, Node.js</dd>
+                <dt>Data &amp; cloud</dt>
+                <dd>PostgreSQL, MySQL, Elasticsearch, AWS, Docker</dd>
+                <dt>Testing</dt>
+                <dd>JUnit, Mockito, Jest, Vitest, React Testing Library</dd>
+              </dl>
+            </details>
+            <details>
+              <summary>Teaching &amp; curriculum</summary>
+              <p>
+                At Rayong English Programme School in Thailand, I taught everything from pre-algebra
+                through calculus. I’m licensed to teach in West Virginia, with interests spanning
+                mathematics, physics, computer science, and technology education.
+              </p>
+              <p>
+                My books follow the rhythm of a good lesson. Work through one example together, try
+                a few variations, then check your reasoning.
+              </p>
+              <a class="text-link" href="#books">Explore my textbooks</a>
+            </details>
+            <details>
+              <summary>Education &amp; credentials</summary>
+              <p>
+                <strong>M.S. in Software Engineering</strong>
+                <br />
+                Western Governors University
+              </p>
+              <p>
+                <strong>B.S. in Mathematics, minor in German</strong>
+                <br />
+                North Carolina State University
+              </p>
+              <p>
+                <strong>A.S. in Math and Science</strong>
+                <br />
+                Cumberland County College
+              </p>
+              <a
+                class="text-link"
+                href="https://www.credly.com/badges/ad75f2fb-a0c5-48d3-b9cf-e3f3eb1e52f7/linked_in_profile"
+              >
+                AWS Certified Cloud Practitioner
+              </a>
+            </details>
+            <details>
+              <summary>Resources I recommend</summary>
+              <p>
+                <a class="text-link" href="https://learngitbranching.js.org/?locale=en_US">
+                  Learn Git Branching
+                </a>
+                lets you see what each Git command does to a repository.
+              </p>
+              <p>
+                <a class="text-link" href="https://explainshell.com/">Explain Shell</a>
+                breaks shell commands into readable pieces.
+              </p>
+              <p>
+                <a class="text-link" href="https://frontendmasters.com/">Frontend Masters</a>
+                has courses for taking a deeper dive into web development.
+              </p>
+            </details>
+          </div>
+          <div class="pets">
+            <p>
+              <strong>PS</strong>
+              I also love rodents and have two pet rats.
+            </p>
+            <div class="rats" data-model="rats">
+              <img
+                src="art/rats.webp"
+                alt="Coffee, the black rat on the left, and Poppy, the white rat with a black head and neck on the right."
+                loading="lazy"
+              />
+              <canvas aria-hidden="true"></canvas>
+              <span class="tip" aria-hidden="true" hidden>Coffee</span>
+              <span class="tip" aria-hidden="true" hidden>Poppy</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="stripe" id="stack">
+        <div class="wrap pair stack">
+          <figure class="art tech" data-model="tech" aria-busy="true">
+            <div class="view">
+              <div class="spinner"></div>
+              <canvas
+                tabindex="0"
+                aria-label="Interactive tech stack. Select a 3D logo, or press Enter to cycle through the technologies. Drag or use left and right arrow keys to rotate. Home resets the view."
+                role="button"
+              ></canvas>
+              <span class="tip" hidden></span>
+            </div>
+            <figcaption>
+              <button class="home" title="Reset view" aria-label="Reset technology view">
+                <svg class="ico" aria-hidden="true">
+                  <use href="#rotate" />
+                </svg>
+              </button>
+              Drag to rotate
+              <i>·</i>
+              <button class="flip" type="button">Turn around</button>
+            </figcaption>
+          </figure>
+          <div class="copy">
+            <!-- prettier-ignore -->
+            <h2>My tech stack<span>.</span></h2>
+            <p class="text">Pick a name or a 3D logo to see how I use that technology.</p>
+            <div class="skill">
+              <div
+                class="technologies"
+                role="radiogroup"
+                aria-label="Technology"
+                aria-controls="examples"
+              >
+                <label>
+                  <input type="radio" name="technology" value="linux" checked />
+                  Linux
+                </label>
+                <label>
+                  <input type="radio" name="technology" value="react" />
+                  React
+                </label>
+                <label>
+                  <input type="radio" name="technology" value="java" />
+                  Java
+                </label>
+                <label>
+                  <input type="radio" name="technology" value="git" />
+                  Git
+                </label>
+                <label>
+                  <input type="radio" name="technology" value="spring" />
+                  Spring Boot
+                </label>
+                <label>
+                  <input type="radio" name="technology" value="docker" />
+                  Docker
+                </label>
+                <label>
+                  <input type="radio" name="technology" value="aws" />
+                  AWS
+                </label>
+                <label>
+                  <input type="radio" name="technology" value="javascript" />
+                  JavaScript
+                </label>
+                <label>
+                  <input type="radio" name="technology" value="typescript" />
+                  TypeScript
+                </label>
+                <label>
+                  <input type="radio" name="technology" value="node" />
+                  Node.js
+                </label>
+                <label>
+                  <input type="radio" name="technology" value="postgres" />
+                  PostgreSQL
+                </label>
+                <label>
+                  <input type="radio" name="technology" value="elastic" />
+                  Elasticsearch
+                </label>
+                <label>
+                  <input type="radio" name="technology" value="mysql" />
+                  MySQL
+                </label>
+                <label>
+                  <input type="radio" name="technology" value="redux" />
+                  Redux
+                </label>
+                <label>
+                  <input type="radio" name="technology" value="jest" />
+                  Jest
+                </label>
+              </div>
+              <p id="examples" aria-live="polite">
+                I use Linux to run services, automate builds, and track down issues in production
+                logs.
+              </p>
+            </div>
+            <a class="inline" href="#experience">
+              <svg class="ico" aria-hidden="true"><use href="#brief" /></svg>
+              All skills &amp; experience
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section projects" id="work" aria-labelledby="work-title">
+        <div class="project-title">
+          <!-- prettier-ignore -->
+          <h2 id="work-title">Selected work<span>.</span></h2>
+          <a class="inline" href="https://github.com/zevyirmiyahu">
+            <svg class="ico" aria-hidden="true"><use href="#github" /></svg>
+            More on GitHub
+          </a>
+        </div>
+        <p id="cartridge-help">
+          <svg class="ico" aria-hidden="true"><use href="#rotate" /></svg>
+          Drag to rotate
+          <span aria-hidden="true">·</span>
+          <span class="select-hint">Click to bring forward</span>
+          <span class="tap-hint">Tap for details</span>
+        </p>
+        <div class="cartridges project-list" data-model="cartridges">
+          <canvas width="900" height="232" aria-hidden="true"></canvas>
+          <article>
+            <button
+              type="button"
+              class="cartridge"
+              data-cover="art/super-mario-survival.png"
+              aria-label="Super Mario Survival cartridge"
+              aria-describedby="cartridge-help"
+              aria-pressed="false"
+            >
+              <span class="shell" aria-hidden="true"></span>
+            </button>
+            <h3>
+              <a
+                href="https://github.com/zevyirmiyahu/super_mario_survival"
+                aria-label="Super Mario Survival on GitHub"
+              >
+                <span>Super Mario Survival</span>
+                <svg class="ico" aria-hidden="true"><use href="#arrow-up-right" /></svg>
+              </a>
+            </h3>
+            <p>
+              A fire monster follows Mario using A* pathfinding. The longer you survive, the higher
+              your score.
+            </p>
+          </article>
+          <article>
+            <button
+              type="button"
+              class="cartridge"
+              data-cover="art/dragon-ball-z-fighter.png"
+              aria-label="Dragon Ball Z Fighter cartridge"
+              aria-describedby="cartridge-help"
+              aria-pressed="false"
+            >
+              <span class="shell" aria-hidden="true"></span>
+            </button>
+            <h3>
+              <a
+                href="https://github.com/zevyirmiyahu/DragonBallZ-Fighter"
+                aria-label="Dragon Ball Z Fighter on GitHub"
+              >
+                <span>Dragon Ball Z Fighter</span>
+                <svg class="ico" aria-hidden="true"><use href="#arrow-up-right" /></svg>
+              </a>
+            </h3>
+            <p>
+              Zamasu uses his distance from Goku and a bit of randomness to choose his next attack.
+            </p>
+          </article>
+          <article>
+            <button
+              type="button"
+              class="cartridge"
+              data-cover="art/pac-man.png"
+              aria-label="Pac-Man cartridge"
+              aria-describedby="cartridge-help"
+              aria-pressed="false"
+            >
+              <span class="shell" aria-hidden="true"></span>
+            </button>
+            <h3>
+              <a href="https://github.com/zevyirmiyahu/Pac-Man" aria-label="Pac-Man on GitHub">
+                <span>Pac-Man</span>
+                <svg class="ico" aria-hidden="true"><use href="#arrow-up-right" /></svg>
+              </a>
+            </h3>
+            <p>
+              I built Pac-Man without a game engine. Some ghosts chase you along the shortest path.
+              Others wander at random.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="books" class="stripe">
+        <div class="wrap pair library">
+          <div class="copy">
+            <!-- prettier-ignore -->
+            <h2>My books<span>.</span></h2>
+            <p>
+              My
+              <em>Global Collection</em>
+              series gives students a place to practice between the worked examples and the tough
+              questions.
+            </p>
+            <p class="pick">
+              <svg class="ico" aria-hidden="true"><use href="#open-book" /></svg>
+              Pick a book to try an exercise.
+            </p>
+          </div>
+          <div class="shelf">
+            <button data-popup="math">
+              <img src="art/math.png" alt="Mathematics for Theoretical Physics, Volume I" />
+              <span>Mathematics</span>
+            </button>
+            <button data-popup="japanese">
+              <img
+                src="art/japanese.png"
+                alt="Modern Japanese with Kanji, JLPT Intensive Practice N5 and N4"
+              />
+              <span>Japanese</span>
+            </button>
+            <button data-popup="german">
+              <img src="art/german.png" alt="Modernes Deutsch, Band IV, B2" />
+              <span>German</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="coffee" class="wrap pair coffee">
+        <figure class="art mocha" data-model="mocha" aria-busy="true">
+          <div class="view">
+            <div class="spinner"></div>
+            <canvas
+              tabindex="0"
+              aria-label="Iced mocha with a green Octocat emblem. Click or press Enter to take a sip. Drag or use left and right arrow keys to rotate. Home resets the view."
+              role="button"
+            ></canvas>
+            <span class="tip" hidden></span>
+          </div>
+          <figcaption>
+            <button class="home" title="Reset view" aria-label="Reset cup view">
+              <svg class="ico" aria-hidden="true">
+                <use href="#rotate" />
+              </svg>
+            </button>
+            Drag to rotate
+            <i>·</i>
+            <span>Click to sip</span>
+          </figcaption>
+        </figure>
+        <div class="copy">
+          <!-- prettier-ignore -->
+          <h2>Coffee break<span>.</span></h2>
+          <p>
+            I like to grind my coffee by hand and experiment with the ratio. For this one, I went
+            with an iced mocha and a little GitHub twist.
+          </p>
+          <div class="drink">
+            <div class="pour">
+              <span id="level" role="status">Full cup</span>
+              <div class="meter"><i></i></div>
+            </div>
+            <button class="primary" id="sip">
+              <svg class="ico" aria-hidden="true"><use href="#cup" /></svg>
+              Take a sip
+            </button>
+            <button id="refill" class="refill" aria-label="Refill cup" title="Refill cup" disabled>
+              <svg class="ico" aria-hidden="true"><use href="#repeat" /></svg>
+            </button>
+          </div>
+          <button class="inline" data-popup="brew">Try my coffee calculator</button>
+        </div>
+      </section>
+      <section id="cave" class="stripe" aria-labelledby="cave-title">
+        <div class="wrap pair caving">
+          <div class="copy">
+            <!-- prettier-ignore -->
+            <h2 id="cave-title">Underground<span>.</span></h2>
+            <p>
+              Some of my favorite geometry is underground. A cave passage can look like a dead end
+              until a headlamp catches the gap between two slabs of rock.
+            </p>
+            <!-- prettier-ignore -->
+            <p>
+              I’m a member of
+              <a href="https://www.facebook.com/share/g/1927a3LN1a/">Mountain State Grotto</a>,
+              the <a href="https://caves.org/">National Speleological Society</a>,
+              and Highland Diggers.
+            </p>
+            <a class="inline" href="art/cave.webp">
+              <svg class="ico" aria-hidden="true"><use href="#compass" /></svg>
+              View my caving photo
+            </a>
+          </div>
+          <div class="cave-stage">
+            <figure class="art cavern" data-model="cave">
+              <div class="view">
+                <img
+                  src="art/cave-model.webp"
+                  loading="lazy"
+                  alt="Cutaway of a mountain shrine above a caver, glowing crystals and a turquoise stream."
+                />
+                <canvas
+                  tabindex="0"
+                  aria-label="Interactive cave beneath a mountain shrine. Drag or use arrow keys to rotate, plus or minus to zoom, and Home to reset."
+                ></canvas>
+              </div>
+              <figcaption>
+                <button class="home" title="Reset view" aria-label="Reset cave view">
+                  <svg class="ico" aria-hidden="true"><use href="#rotate" /></svg>
+                </button>
+                Drag to rotate
+                <i>·</i>
+                <button class="zoom-out" title="Zoom out" aria-label="Zoom out">
+                  <svg class="ico" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M4 12h16" />
+                  </svg>
+                </button>
+                <button class="zoom-in" title="Zoom in" aria-label="Zoom in">
+                  <svg class="ico" aria-hidden="true"><use href="#plus" /></svg>
+                </button>
+                <button
+                  class="expand"
+                  title="Enlarge cave"
+                  aria-label="Enlarge cave"
+                  aria-haspopup="dialog"
+                >
+                  <svg class="ico" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+                  </svg>
+                </button>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap end">
+        <!-- prettier-ignore -->
+        <h2>Let’s talk<span>.</span></h2>
+        <div class="socials">
+          <button data-popup="connect" class="primary">Get in touch</button>
+          <a href="https://github.com/zevyirmiyahu" aria-label="GitHub" title="GitHub">
+            <svg class="ico" aria-hidden="true"><use href="#github" /></svg>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/zevyirmiyahu/"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+          >
+            <svg class="ico" aria-hidden="true"><use href="#linkedin" /></svg>
+          </a>
+        </div>
+      </div>
+      <div class="wrap bottom">
+        <span>© Zev Yirmiyahu</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+    <dialog aria-labelledby="panel-title">
+      <form method="dialog">
+        <button class="exit" aria-label="Close">
+          <svg class="ico" aria-hidden="true"><use href="#cross" /></svg>
+        </button>
+      </form>
+      <div id="panel"></div>
+    </dialog>
+    <dialog id="cave-view" aria-label="Explore the cave">
+      <form method="dialog">
+        <button class="exit" aria-label="Close cave view">
+          <svg class="ico" aria-hidden="true"><use href="#cross" /></svg>
+        </button>
+      </form>
+    </dialog>
+  </body>
+</html>
