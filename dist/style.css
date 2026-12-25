@@ -1070,10 +1070,65 @@ footer .socials {
   margin: 0;
 }
 .bottom {
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 56px;
   padding-top: 25px;
   border-top: 1px solid #ffffff30;
   font-size: 0.93rem;
+}
+#analytics-choice {
+  position: fixed;
+  z-index: 5;
+  right: max(12px, 2vw);
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: min(400px, 100% - 24px);
+  max-height: 85svh;
+  overflow: auto;
+  padding: 22px;
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  box-shadow: 0 8px 32px #0006;
+  border-radius: 16px;
+}
+#analytics-choice h3 {
+  margin: 0 24px 10px 0;
+  font-size: 1.35rem;
+}
+#close-privacy {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  padding: 14px;
+}
+#analytics-choice p {
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+#analytics-choice summary {
+  padding: 12px 0;
+  font-size: 0.95rem;
+}
+#analytics-choice details {
+  padding: 0;
+}
+#privacy-state:not(:empty) {
+  margin-top: 12px;
+}
+#privacy-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+#privacy-actions button {
+  flex: 1;
+  min-height: 44px;
+  font-weight: 700;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+}
+#privacy-actions button:hover {
+  border-color: var(--hot);
 }
 /* Expandable experience details */
 details {

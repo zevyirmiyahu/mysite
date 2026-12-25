@@ -6,7 +6,11 @@ The site uses charcoal `#191A1C`, neon yellow `#F1FF00`, Space Grotesk headings 
 
 The complete website is in `dist/`. Serve that directory with a local static web server, for example by running `python3 -m http.server 8000 --directory dist` in the folder containing this document. Visit http://localhost:8000/ in a current browser. The 3D views fetch local model files over HTTP.
 
-The website needs no build step, third-party web requests, API keys or database. For your own hosting, copy the contents of `dist/` to the web root. Serve the .dat files as ordinary binary data. They are compressed within the app, so avoid setting Content-Encoding to gzip for the stored files themselves. The review build includes a noindex tag in index.html. Remove the tag when you want search engines to index a public release.
+The website needs no build step, API keys or database. For your own hosting, copy only the contents of `dist/` to the web root. Serve the .dat files as ordinary binary data. They are compressed within the app, so avoid setting Content-Encoding to gzip for the stored files themselves. The review build includes a noindex tag in index.html. Remove the tag when you want search engines to index a public release.
+
+## Visitor analytics
+
+The production homepage loads Google Analytics only after a visitor opts in. Visitors can change their choice under **Privacy** in the footer. Keep [Enhanced measurement](https://support.google.com/analytics/answer/9216061) off in the GA4 web stream to avoid automatic interaction tracking. View reports directly in [Google Analytics](https://analytics.google.com/). The site works independently of Apps Script. Keep the unused email reporting files in `analytics/` outside the web root.
 
 ## Interactive objects
 

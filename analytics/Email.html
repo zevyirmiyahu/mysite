@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>{{subject}}</title>
+    <style>
+      table {
+        border-collapse: collapse;
+        border-spacing: 0;
+      }
+      td,
+      th {
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .geo td {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      @media screen and (max-width: 530px) {
+        .pad {
+          padding: 22px 16px !important;
+        }
+        .outer {
+          padding: 0 !important;
+        }
+        .col {
+          display: block !important;
+          width: 100% !important;
+          padding: 0 0 18px !important;
+        }
+        .title {
+          font-size: 36px !important;
+        }
+        .number {
+          font-size: 38px !important;
+        }
+        .metric {
+          font-size: 25px !important;
+        }
+        .geo td,
+        .geo th {
+          font-size: 11px !important;
+          padding: 10px 2px !important;
+        }
+        .label {
+          font-size: 12px !important;
+        }
+        .brand {
+          font-size: 15px !important;
+        }
+      }
+    </style>
+  </head>
+  <body
+    style="
+      margin: 0;
+      background: #101113;
+      color: #fcfcf8;
+      font-family: Arial, Helvetica, sans-serif;
+    "
+  >
+    <div style="display: none; max-height: 0; overflow: hidden">{{preheader}}</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#101113">
+      <tr>
+        <td class="outer" align="center" style="padding: 28px 0">
+          <table
+            role="presentation"
+            width="100%"
+            cellpadding="0"
+            cellspacing="0"
+            bgcolor="#191A1C"
+            style="max-width: 656px; border-top: 4px solid #f1ff00; color: #fcfcf8"
+          >
+            <tr>
+              <td class="pad" align="left" style="padding: 30px 34px">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td width="52">
+                      <img width="41" height="37" alt="WV" src="cid:wv" style="display: block" />
+                    </td>
+                    <td
+                      class="brand"
+                      style="font-size: 18px; font-weight: bold; letter-spacing: -0.6px"
+                    >
+                      Zev Yirmiyahu
+                      <br />
+                      <a
+                        href="https://www.zev-yirmiyahu.life/"
+                        style="
+                          font-size: 12px;
+                          font-weight: normal;
+                          text-decoration: none;
+                          color: #cccdcf;
+                          letter-spacing: 0;
+                        "
+                      >
+                        zev-yirmiyahu.life
+                      </a>
+                    </td>
+                    <td align="right">
+                      <span
+                        style="
+                          display: inline-block;
+                          background: #f1ff00;
+                          color: #191a1c;
+                          padding: 6px 9px;
+                          font-size: 11px;
+                          font-weight: bold;
+                          letter-spacing: 1px;
+                          border-radius: 4px;
+                          white-space: nowrap;
+                        "
+                      >
+                        {{badge}}
+                      </span>
+                    </td>
+                  </tr>
+                </table>
+                <h1
+                  class="title"
+                  style="
+                    margin: 32px 0 8px;
+                    font-size: 48px;
+                    line-height: 1.06;
+                    letter-spacing: -2px;
+                    color: #ffffff;
+                  "
+                >
+                  Site traffic{{dot}}
+                </h1>
+                <div style="font-size: 14px; line-height: 1.5; color: #cccdcf">
+                  {{range}} · Eastern time
+                </div>
+                {{notice}}
+                <table
+                  role="presentation"
+                  width="100%"
+                  cellpadding="0"
+                  cellspacing="0"
+                  style="margin-top: 24px; border-top: 1px solid #424347"
+                >
+                  <tr>
+                    <td width="52%" style="padding: 22px 0 16px">
+                      <div class="label" style="color: #cccdcf; font-size: 14px">
+                        Visits in 14 days
+                      </div>
+                      <div
+                        class="number"
+                        style="
+                          margin-top: 6px;
+                          font-size: 56px;
+                          letter-spacing: -2px;
+                          line-height: 1.07;
+                          font-weight: bold;
+                          color: #f1ff00;
+                        "
+                      >
+                        {{recent}}
+                      </div>
+                    </td>
+                    <td style="padding: 22px 0 16px" valign="middle">
+                      <div class="label" style="color: #cccdcf; font-size: 14px">
+                        Previous 14 days
+                      </div>
+                      <div
+                        style="margin-top: 6px; font-size: 19px; font-weight: bold; color: #ffffff"
+                      >
+                        {{prior}} visits
+                      </div>
+                      <div style="margin-top: 4px; font-size: 14px; color: #f1ff00">{{change}}</div>
+                    </td>
+                  </tr>
+                </table>
+                <div
+                  style="padding-bottom: 19px; font-size: 14px; line-height: 1.5; color: #cccdcf"
+                >
+                  Average engagement per visit
+                  <strong style="color: #ffffff; white-space: nowrap">{{engagement}}</strong>
+                </div>
+                <table
+                  role="presentation"
+                  width="100%"
+                  bgcolor="#232427"
+                  cellpadding="0"
+                  cellspacing="0"
+                  style="border-radius: 10px; border-collapse: separate"
+                >
+                  <tr>
+                    <td
+                      width="50%"
+                      style="padding: 17px 12px 17px 16px; border-right: 1px solid #3c3d41"
+                    >
+                      <div class="label" style="font-size: 14px; color: #cccdcf">
+                        All-time visits
+                      </div>
+                      <div
+                        class="metric"
+                        style="
+                          margin-top: 6px;
+                          color: #ffffff;
+                          font-size: 31px;
+                          font-weight: bold;
+                          letter-spacing: -1px;
+                        "
+                      >
+                        {{all}}
+                      </div>
+                    </td>
+                    <td style="padding: 17px 12px 17px 16px">
+                      <div class="label" style="font-size: 14px; color: #cccdcf">
+                        All-time unique visitors
+                      </div>
+                      <div
+                        class="metric"
+                        style="
+                          margin-top: 6px;
+                          color: #ffffff;
+                          font-size: 31px;
+                          font-weight: bold;
+                          letter-spacing: -1px;
+                        "
+                      >
+                        {{visitors}}
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="
+                        padding: 17px 12px 17px 16px;
+                        border-top: 1px solid #3c3d41;
+                        border-right: 1px solid #3c3d41;
+                      "
+                    >
+                      <div class="label" style="font-size: 14px; color: #cccdcf">
+                        Visits this month · {{monthName}}
+                      </div>
+                      <div
+                        class="metric"
+                        style="
+                          margin-top: 6px;
+                          color: #ffffff;
+                          font-size: 31px;
+                          font-weight: bold;
+                          letter-spacing: -1px;
+                        "
+                      >
+                        {{month}}
+                      </div>
+                    </td>
+                    <td style="padding: 17px 12px 17px 16px; border-top: 1px solid #3c3d41">
+                      <div class="label" style="font-size: 14px; color: #cccdcf">
+                        Visits last month · {{previousName}}
+                      </div>
+                      <div
+                        class="metric"
+                        style="
+                          margin-top: 6px;
+                          color: #ffffff;
+                          font-size: 31px;
+                          font-weight: bold;
+                          letter-spacing: -1px;
+                        "
+                      >
+                        {{previous}}
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+                <p style="font-size: 12px; line-height: 1.5; color: #c2c3c7; margin: 12px 0 0">
+                  All-time and current month include data available on {{today}}.
+                </p>
+                <h2
+                  style="
+                    font-size: 23px;
+                    letter-spacing: -0.9px;
+                    margin: 32px 0 6px;
+                    color: #ffffff;
+                  "
+                >
+                  Daily visitors{{dot}}
+                </h2>
+                <div style="color: #cccdcf; font-size: 13px; line-height: 1.5">
+                  Last 30 complete days · {{peak}}
+                </div>
+                {{chart}}
+                <h2
+                  style="
+                    font-size: 23px;
+                    letter-spacing: -0.9px;
+                    margin: 32px 0 6px;
+                    color: #ffffff;
+                  "
+                >
+                  Where visits came from{{dot}}
+                </h2>
+                <div style="color: #cccdcf; font-size: 13px; margin-bottom: 16px">
+                  Visits in the last 14 complete days
+                </div>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td class="col" width="49%" valign="top" style="padding-right: 18px">
+                      {{sources}}
+                    </td>
+                    <td class="col" width="51%" valign="top">{{devices}} {{referrals}}</td>
+                  </tr>
+                </table>
+                <h2
+                  style="
+                    font-size: 23px;
+                    letter-spacing: -0.9px;
+                    margin: 26px 0 6px;
+                    color: #ffffff;
+                  "
+                >
+                  Visitor locations{{dot}}
+                </h2>
+                <p style="font-size: 13px; line-height: 1.5; color: #cccdcf; margin: 0 0 14px">
+                  {{coverage}}
+                </p>
+                <table
+                  class="geo"
+                  aria-label="Visits by location"
+                  width="100%"
+                  cellpadding="0"
+                  cellspacing="0"
+                  style="table-layout: fixed; width: 100%; font-size: 13px; color: #fcfcf8"
+                >
+                  <thead>
+                    <tr bgcolor="#2b2c30" style="color: #ffffff; text-align: left">
+                      <th scope="col" width="23%" style="padding: 12px 5px">Country</th>
+                      <th scope="col" width="21%" style="padding: 12px 5px">
+                        State/
+                        <wbr />
+                        Region
+                      </th>
+                      <th scope="col" width="22%" style="padding: 12px 5px">City</th>
+                      <th scope="col" width="17%" align="right" style="padding: 12px 5px">
+                        All-time visits
+                      </th>
+                      <th scope="col" width="17%" align="right" style="padding: 12px 5px">
+                        This month
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>{{rows}}</tbody>
+                </table>
+                <p style="margin: 20px 0 0; font-size: 12px; line-height: 1.6; color: #c2c3c7">
+                  {{footnote}}
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

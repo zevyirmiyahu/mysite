@@ -26,9 +26,10 @@
       crossorigin
     />
     <link rel="preload" href="models/study.dat" as="fetch" crossorigin />
-    <link rel="stylesheet" href="style.css?v=coffee-1" />
+    <link rel="stylesheet" href="style.css?v=privacy-1" />
     <script src="page.js?v=coffee-1" defer></script>
     <script src="model.js?v=tech-1" defer></script>
+    <script src="analytics.js?v=2" defer></script>
   </head>
   <body id="top">
     <a href="#main" class="skip">Skip to content</a>
@@ -757,9 +758,43 @@
       </div>
       <div class="wrap bottom">
         <span>© Zev Yirmiyahu</span>
+        <button id="privacy" aria-controls="analytics-choice" aria-expanded="false" hidden>
+          Privacy
+        </button>
         <a href="#top">Back to top</a>
       </div>
     </footer>
+    <aside id="analytics-choice" aria-labelledby="privacy-title" hidden>
+      <h3 id="privacy-title">Allow analytics cookies?</h3>
+      <button id="close-privacy" aria-label="Close privacy settings">
+        <svg class="ico" aria-hidden="true"><use href="#cross" /></svg>
+      </button>
+      <p>
+        With your permission, I use Google Analytics to count visits and understand approximate
+        locations, referring sites, devices and time spent here. The site works either way.
+      </p>
+      <details>
+        <summary>How your data is used</summary>
+        <p>
+          Google receives your IP address to estimate city and region, browser and device details,
+          and a cookie identifier to recognize returning browsers. I review aggregate reports. I
+          don’t send form entries or track clicks, and I don’t use this data for ads.
+        </p>
+        <p>
+          This browser remembers your choice for up to 180 days. Analytics cookies last up to 180
+          days. Decline here anytime to stop measurement and clear those cookies. This doesn’t erase
+          earlier reports.
+          <a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer">
+            How Google uses data
+          </a>
+        </p>
+      </details>
+      <p id="privacy-state" role="status"></p>
+      <div id="privacy-actions">
+        <button id="deny-analytics">Decline</button>
+        <button id="allow-analytics">Allow</button>
+      </div>
+    </aside>
     <dialog aria-labelledby="panel-title">
       <form method="dialog">
         <button class="exit" aria-label="Close">

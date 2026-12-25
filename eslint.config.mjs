@@ -32,4 +32,9 @@ export default defineConfig([
       "html/require-closing-tags": ["error", { selfClosing: "always" }],
     },
   },
+  {
+    // Table attributes are intentional fallbacks for HTML mail clients.
+    files: ["analytics/Email.html", "analytics/preview.html"],
+    rules: { "html/no-obsolete-attrs": "off", "html/use-baseline": "off" },
+  },
 ]);
