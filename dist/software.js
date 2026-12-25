@@ -31,7 +31,7 @@ export function fallback(canvas, meta, data, logo) {
   }
   const layer = document.createElement("canvas");
   const pixels = layer.getContext("2d");
-  let bitmap, dep;
+  let bitmap, dep, visiblePart;
   return (s) => {
     const { width: w, height: h, angle, elev, scale: k, fill: f } = s;
     if (canvas.width !== w || canvas.height !== h || !bitmap) {
@@ -41,6 +41,7 @@ export function fallback(canvas, meta, data, logo) {
       layer.height = h;
       bitmap = ctx.createImageData(w, h);
       dep = new Float32Array(w * h);
+      if (s.kind === 1) visiblePart = new Uint8Array(w * h);
     }
     bitmap.data.fill(0);
     dep.fill(-99);
@@ -77,7 +78,13 @@ export function fallback(canvas, meta, data, logo) {
       let red = buf[i + 9],
         green = buf[i + 10],
         blue = buf[i + 11];
-      if (s.kind === 1 && s.selected === g && g) c += s.lift;
+      if (s.kind === 1 && s.selected === g && g) {
+        c += s.lift;
+        const rim = 7 + 58 * edge ** 3;
+        red = red * 1.1 + rim;
+        green = green * 1.1 + rim;
+        blue *= 1.1;
+      }
       if (s.kind === 0 && s.lamp) {
         const t = Math.max(0, 1 - 3 * Math.hypot(a + 0.52, b + 0.14, c - 0.72));
         red += 56 * t;
@@ -177,6 +184,7 @@ export function fallback(canvas, meta, data, logo) {
             idx = v * w + u;
           if (depth <= dep[idx]) continue;
           if (!glass) dep[idx] = depth;
+          if (visiblePart) visiblePart[idx] = buf[16 * a + 15] & 15;
           const at = idx * 4;
           if (m === 7 && print) {
             const xx = Math.floor(256 * (uv[2 * a] * r + uv[2 * b] * j + uv[2 * c] * l)),
@@ -199,5 +207,18 @@ export function fallback(canvas, meta, data, logo) {
     }
     pixels.putImageData(bitmap, 0, 0);
     ctx.drawImage(layer, 0, 0);
+    if (visiblePart && s.selected) {
+      // Redraw just the visible logo with a soft halo and a tighter outline.
+      for (let i = 0; i < visiblePart.length; i++)
+        if (visiblePart[i] !== s.selected) dst[4 * i + 3] = 0;
+      pixels.putImageData(bitmap, 0, 0);
+      ctx.save();
+      ctx.shadowColor = "#f1ff00";
+      ctx.shadowBlur = h * 0.037;
+      ctx.drawImage(layer, 0, 0);
+      ctx.shadowBlur = h * 0.008;
+      ctx.drawImage(layer, 0, 0);
+      ctx.restore();
+    }
   };
 }

@@ -19,7 +19,11 @@ void main(){
  material=floor(code/16.);
  data=attributes/255.;
  c=albedo/255.;n=norm/127.;
- if(ground>.5){a=point;n=vec3(0.,0.,1.);material=0.;part=0.;}
+ if(ground>.5){
+   // Cover the space around the raised logos, even at a shallow tilt.
+   a=kind==1.?point*4.:point;
+   n=vec3(0.,0.,1.);material=0.;part=0.;
+ }
  else if(kind>1.5){
    // The foam and chocolate follow the tapered glass. Ice and cream float.
    float base=.207*.43;
@@ -48,7 +52,7 @@ void main(){
  }
  p=a;
  vec2 screen=vec2(dot(axisX,a),dot(axisY,a));
- gl_Position=vec4((screen-shift)*span,-dot(axisZ,a)*.27,1.);
+ gl_Position=vec4((screen-shift)*span,ground>.5?0.:-dot(axisZ,a)*.27,1.);
 }`;
   const FRAG = `
 precision highp float;
@@ -57,9 +61,19 @@ varying vec4 data;
 varying float material,part;
 uniform vec3 axisX,axisY,axisZ;
 uniform vec2 resolution;
-uniform float pick,ground,kind,fill,hovering,lamp;
+uniform float mask,selected,ground,kind,fill,hovering,lamp;
 uniform vec3 coffeeBase,coffeeTop;
-uniform sampler2D contactMap,printMap;
+uniform sampler2D contactMap,printMap,selectionMap;
+const vec3 accent=vec3(.945,1.,0.);
+// Sample neighboring mip texels for a soft edge at each blur radius.
+float blurSelection(vec2 uv,float radius){
+ vec2 d=vec2(radius)/resolution;
+ float bias=log2(radius*1.5);
+ return .25*(texture2D(selectionMap,uv+d,bias).r+
+             texture2D(selectionMap,uv-d,bias).r+
+             texture2D(selectionMap,uv+vec2(d.x,-d.y),bias).r+
+             texture2D(selectionMap,uv+vec2(-d.x,d.y),bias).r);
+}
 float hash(vec2 v){
  vec3 a=fract(vec3(v.xyx)*vec3(.123,.113,.137));
  a+=dot(a,a.yzx+21.61);
@@ -73,14 +87,21 @@ float noise(vec2 v){
 float bloom(vec3 d,vec3 a,float power){return pow(max(0.,dot(d,normalize(a))),power);}
 void main(){
  float m=floor(material+.5),g=floor(part+.5);
+ if(mask>.5){gl_FragColor=vec4(float(g==selected),0.,0.,1.);return;}
+ float halo=0.,edgeLight=0.;
+ if(kind==1.&&selected>0.){
+   vec2 uv=gl_FragCoord.xy/resolution;
+   edgeLight=blurSelection(uv,resolution.y*.004);
+   halo=min(1.,1.12*edgeLight+.78*blurSelection(uv,resolution.y*.016));
+ }
  if(ground>.5){
    float density=texture2D(contactMap,p.xy*.25+.5).r;
    vec2 edge=1.-abs(2.*gl_FragCoord.xy/resolution-1.);
    float fade=smoothstep(.0,.22,min(edge.x,edge.y));
-   gl_FragColor=vec4(.23,.138,.072,density*.65*fade);
+   float alpha=halo+(1.-halo)*density*.65*fade;
+   gl_FragColor=vec4(mix(vec3(.23,.138,.072),accent,halo/max(alpha,.001)),alpha);
    return;
  }
- if(pick>.5){gl_FragColor=vec4(g/255.,0.,0.,1.);return;}
  vec3 N=normalize(n);
  if(dot(N,axisZ)<0.)N=-N;
  vec3 L=normalize(vec3(-.45,-.55,1.));
@@ -169,6 +190,10 @@ void main(){
    rgb+=lamp*vec3(1.,.53,.11)*.26*exp(-8.*d*d)*max(N.z,0.);
  }
  if(g>0.&&g==floor(hovering+.5)&&kind<1.5)rgb+=vec3(.086,.064,.022);
+ if(kind==1.&&selected>0.){
+   if(g==selected)rgb=rgb*1.1+accent*(.025+.29*(1.-edgeLight));
+   else rgb=mix(rgb,accent,halo*.85);
+ }
  gl_FragColor=vec4(rgb,opacity);
 }`;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -293,7 +318,7 @@ void main(){
     state.coffeeBase = tint(base, state.strength * (1 - milk));
     state.coffeeTop = tint(top, state.strength * (1 - milk / 2));
   }
-  function setup(gl, meta, blob, logo) {
+  function setup(gl, meta, blob, logo, kind) {
     const prog = gl.createProgram();
     for (const [type, source] of [
       [gl.VERTEX_SHADER, VERT],
@@ -334,11 +359,12 @@ void main(){
       "selected",
       "lift",
       "kind",
-      "pick",
+      "mask",
       "hovering",
       "lamp",
       "contactMap",
       "printMap",
+      "selectionMap",
     ])
       u[k] = gl.getUniformLocation(prog, k);
     const buffer = (target, array) => {
@@ -406,6 +432,44 @@ void main(){
     gl.disable(gl.DITHER);
     gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
+    function drawMesh() {
+      gl.uniform1f(u.ground, 0);
+      gl.enable(gl.DEPTH_TEST);
+      gl.disable(gl.BLEND);
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh);
+      for (const [loc, len, t, offset] of fields) {
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, len, t, false, 16, offset);
+      }
+      gl.drawElements(gl.TRIANGLES, meta.opaque, type, 0);
+    }
+
+    // A depth-tested silhouette keeps the glow on the visible parts of the
+    // selected logo. Power-of-two dimensions allow mipmaps in WebGL 1.
+    let maskSize = 0;
+    if (kind === 1) {
+      texture(2, () =>
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR),
+      );
+    }
+    function drawSelection(width, height) {
+      const size = 2 ** Math.floor(Math.log2(Math.min(width, height, 512)));
+      gl.viewport(0, 0, size, size);
+      gl.uniform1f(u.mask, 1);
+      drawMesh();
+      if (size !== maskSize) {
+        gl.copyTexImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 0, 0, size, size, 0);
+        gl.uniform1i(u.selectionMap, 2);
+        maskSize = size;
+      } else {
+        gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 0, 0, size, size);
+      }
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.uniform1f(u.mask, 0);
+      gl.viewport(0, 0, width, height);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    }
+
     return function render({
       angle,
       elev,
@@ -420,7 +484,6 @@ void main(){
       mocha,
       coffeeBase,
       coffeeTop,
-      kind,
       hovering,
       lamp,
       selected,
@@ -453,9 +516,9 @@ void main(){
         lamp,
         selected,
         lift,
-        pick: 0,
       }))
         gl.uniform1f(u[key], val);
+      if (kind === 1 && selected) drawSelection(width, height);
       {
         gl.disable(gl.DEPTH_TEST);
         gl.enable(gl.BLEND);
@@ -466,15 +529,7 @@ void main(){
         gl.vertexAttribPointer(fields[0][0], 3, gl.FLOAT, false, 0, 0);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
-      gl.uniform1f(u.ground, 0);
-      gl.enable(gl.DEPTH_TEST);
-      gl.disable(gl.BLEND);
-      gl.bindBuffer(gl.ARRAY_BUFFER, mesh);
-      for (const [loc, len, t, offset] of fields) {
-        gl.enableVertexAttribArray(loc);
-        gl.vertexAttribPointer(loc, len, t, false, 16, offset);
-      }
-      gl.drawElements(gl.TRIANGLES, meta.opaque, type, 0);
+      drawMesh();
 
       if (meta.count > meta.opaque) {
         gl.enable(gl.BLEND);
@@ -619,7 +674,7 @@ void main(){
     let draw;
     if (gl) {
       try {
-        draw = setup(gl, meta, data, label);
+        draw = setup(gl, meta, data, label, kind);
       } catch (e) {
         console.warn(e.message);
       }
@@ -630,7 +685,7 @@ void main(){
       canvas.after(screen);
       screen.className = "soft";
       canvas.classList.add("transparent");
-      draw = await (await import("./software.js?v=coffee-1")).fallback(screen, meta, data, label);
+      draw = await (await import("./software.js?v=tech-1")).fallback(screen, meta, data, label);
     }
     const trace = makePicker(meta, data, kind);
     const state = {
@@ -905,7 +960,7 @@ void main(){
       e.preventDefault();
     });
     canvas.addEventListener("webglcontextrestored", () => {
-      draw = setup(gl, meta, data, label);
+      draw = setup(gl, meta, data, label, kind);
       draw(state);
     });
     new ResizeObserver(resize).observe(canvas);
