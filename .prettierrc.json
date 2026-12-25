@@ -2,10 +2,6 @@
   "printWidth": 100,
   "overrides": [
     {
-      "files": "analytics/*.gs",
-      "options": { "parser": "babel" }
-    },
-    {
       "files": "*.html",
       "options": {
         "htmlWhitespaceSensitivity": "ignore"

@@ -1,7 +1,2 @@
 node_modules
 **/.DS_Store
-analytics/.clasp*.json
-analytics/.env*
-analytics/private*
-analytics/*.csv
-!analytics/preview.csv
