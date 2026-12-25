@@ -50,9 +50,9 @@ function openPanel(id) {
       '<a href="https://github.com/zevyirmiyahu">' +
       icon("github") +
       "GitHub<small>Browse my code</small></a>" +
-      '<a href="https://www.instagram.com/electricspacebox/">' +
+      '<a href="https://www.instagram.com/zevyirmiyahu/">' +
       icon("instagram") +
-      "Instagram<small>@electricspacebox</small></a></div>";
+      "Instagram<small>@zevyirmiyahu</small></a></div>";
   } else if (id === "game") openGame();
   else if (id === "surface") openGraph();
   else openBook(id);
